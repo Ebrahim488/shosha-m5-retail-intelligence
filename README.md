@@ -1,12 +1,12 @@
-SHOSHA ANALYTICS – M5 RETAIL INTELLIGENCE
+# SHOSHA ANALYTICS – M5 RETAIL INTELLIGENCE
 
 An Interactive Retail Demand Forecasting and Business Intelligence Platform
 
-Developed by Ibrahim Mohamed Shosha
+Developed by **Ibrahim Mohamed Shosha**
 
 ---
 
-Project Overview
+## Project Overview
 
 SHOSHA ANALYTICS is an interactive retail intelligence platform built around the M5 Forecasting dataset. It combines demand forecasting outputs with business-oriented analytics to support retail planning, product analysis, inventory decisions, and demand monitoring.
 
@@ -14,7 +14,7 @@ The platform is developed using Python and Streamlit, with interactive visualiza
 
 The application transforms forecasting outputs into actionable business insights through an intuitive analytical dashboard.
 
-Key Features
+## Key Features
 
 The application currently includes the following analytical sections:
 
@@ -29,8 +29,114 @@ The application currently includes the following analytical sections:
 9. AI Business Insights – Business insights derived from analytical results.
 10. Model & Methodology – Overview of the forecasting methodology and model information.
 
- Forecasting Approach
+## Forecasting Approach
 
 The project uses a LightGBM production forecasting model and precomputed forecast outputs.
 
-The current production forecast covers a 28-day horizon, from `d_1942` to `
+The current production forecast covers a 28-day horizon, from `d_1942` to `d_1969`.
+
+The application consumes forecast outputs and supporting metadata rather than retraining the production model when the dashboard starts.
+
+**Important:** Forecast values represent model predictions, not observed future sales.
+
+## Technology Stack
+
+- Python
+- Streamlit
+- Pandas
+- NumPy
+- Plotly
+- PyArrow
+- LightGBM
+
+## Project Structure
+
+```text
+M5_Full_Retail_Forecasting/
+│
+├── dashboard/
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── assets/
+│   │   ├── shosha_logo_full.png
+│   │   └── shosha_logo_mark.png
+│   └── backups/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── models/
+├── notebooks/
+├── reports/
+├── src/
+├── .gitignore
+└── README.md
+```
+
+Large datasets, generated artifacts, and model files are maintained separately and are not included in the public Git repository.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Ebrahim488/shosha-m5-retail-intelligence.git
+cd shosha-m5-retail-intelligence
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r dashboard/requirements.txt
+```
+
+## Data and Forecast Artifacts
+
+The dashboard requires the production forecast output and its corresponding metadata.
+
+Expected local files:
+
+```text
+data/
+└── processed/
+    ├── evaluation/
+    │   └── production_forecast_v1/
+    │       └── lightgbm_production_recursive_d1942_d1969.parquet
+    │
+    └── modeling/
+        └── lightgbm_production_v1/
+            └── production_model_metadata.json
+```
+
+These files are excluded from the public repository because of their size and generated-artifact nature.
+
+The original M5 dataset must also be obtained separately and placed in the expected local project directories when needed.
+
+## Run the Dashboard
+
+From the project root directory, execute:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Streamlit will start the application and provide a local browser URL.
+
+## Important Notes
+
+- The dashboard uses precomputed production forecast outputs.
+- The production forecasting model is not retrained during dashboard startup.
+- Inventory planning outputs are scenario-based and should not be interpreted as actual recorded inventory.
+- Business insights are generated using analytical rules based on the available data.
+- Forecasts are predictions and should be evaluated against actual observations when those observations become available.
+
+## Project Objective
+
+The main objective is to bridge the gap between machine learning forecasts and practical retail decision-making by providing an interactive environment for demand analysis, product intelligence, inventory planning, and business reporting.
+
+---
+
+**SHOSHA ANALYTICS**
+
+*Turning Retail Forecasts into Business Intelligence.*
